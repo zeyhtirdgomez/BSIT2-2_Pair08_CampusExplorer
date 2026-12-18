@@ -1,23 +1,27 @@
-[
-  {
-    "id": 2,
-    "name": "Ervin Howell",
-    "email": "Shanna@melissa.tv",
-    "city": "Wisokyburgh",
-    "company": "Deckow-Crist"
-  },
-  {
-    "id": 3,
-    "name": "Clementine Bauch",
-    "email": "Nathan@yesenia.net",
-    "city": "McKenziehaven",
-    "company": "Romaguera-Jacobson"
-  },
-  {
-    "id": 10,
-    "name": "Clementina DuBuque",
-    "email": "Rey.Padberg@karina.biz",
-    "city": "Lebsackbury",
-    "company": "Hoeger LLC"
-  }
-]
+{
+  "users": [
+    {
+      "id": 2,
+      "name": "Ervin Howell",
+      "email": "Shanna@melissa.tv",
+      "city": "Wisokyburgh",
+      "company": "Deckow-Crist"
+    },
+    {
+      "id": 3,
+      "name": "Clementine Bauch",
+      "email": "Nathan@yesenia.net",
+      "city": "McKenziehaven",
+      "company": "Romaguera-Jacobson"
+    },
+    {
+      "id": 10,
+      "name": "Clementina DuBuque",
+      "email": "Rey.Padberg@karina.biz",
+      "city": "Lebsackbury",
+      "company": "Hoeger LLC"
+    }
+  ],
+  "count": 3,
+  "timestamp": "2026-12-18 18:35:05.545142"
+}
