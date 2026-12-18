@@ -1,6 +1,6 @@
 def normalize_users(raw_data):
     '''
-    This function normalize users by extracting certainn information, such as:
+    This function normalize users by extracting certain information, such as:
     id, name, email, city, and company 
     '''
 
@@ -11,13 +11,13 @@ def normalize_users(raw_data):
                 'id': user.get('id', 'Unknown'),
                 'name': user.get('name', 'Unknown'),
                 'email': user.get('email', 'Unknown'),
-                'city': user.get('address', {}).get('city', 'Unknown'),
-                'company': user.get('company', {}).get('name', 'Unknown')
+                'city': (user.get('address') or {}).get('city', 'Unknown'),
+                'company': (user.get('company') or {}).get('name', 'Unknown')
             }
         )
 
     return normalized_user
 
 if __name__ == '__main__':
-    data = {}
+    data = [{}]
     print(normalize_users(data))
