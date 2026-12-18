@@ -19,16 +19,19 @@ def fetch_users():
         # Parse response to json
         data = response.json()
 
+        if not isinstance(data, list):
+            raise TypeError
+        
         return data
     
     except HTTPError as http_error:
         # Catches HTTP error, prints in console and log in error.txt
 
-        error = create_error_response('HTTP Error occured.', http_error)
-        print(f"Error: {error.get("description")}")
+        error = create_error_response('HTTP error occured.', http_error)
+        print(f"Error: {error.get('description')}")
 
         with open('./output/error.txt', 'a', encoding='utf-8') as file:
-            file.write(f"{error.json()} \n")
+            file.write(f"{error.get('description')} : {error.get('timestamp')} \n")
 
         return error
 
@@ -38,17 +41,27 @@ def fetch_users():
         
         print(f"Error: {error.get("description")}")
         with open('./output/error.txt', 'a', encoding='utf-8') as file:
-            file.write(f"{error.json()} \n")
+            file.write(f"{error.get('description')} : {error.get('timestamp')} \n")
        
         return error
+
+    except TypeError as type_error:
+        # This catches type or object mismatch or when response does not return a list
+        error = create_error_response('Type error occured.', type_error)
+        
+        print(f"Error: {error.get("description")}")
+        with open('./output/error.txt', 'a', encoding='utf-8') as file:
+            file.write(f"{error.get('description')} : {error.get('timestamp')} \n")
+       
+        return error   
 
 
 def create_error_response(description, details):
     timestamp = dt.datetime.now()
     return {
-        description,
-        timestamp,
-        details
+        "description": description,
+        "timestamp": timestamp,
+        "details": details
     }
 
 if __name__ == "__main__":
