@@ -36,7 +36,7 @@ def main():
                     choice = input("Save result [y/n]? ").lower()
                     match choice:
                         case 'y':
-                            file_path = save_json(filtered_users.get('users'), "./output")
+                            file_path = save_json(filtered_users, "./output")
                             print(f"File saved at {file_path}")
                             break
                         case 'n':
