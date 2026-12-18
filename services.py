@@ -8,11 +8,11 @@ def normalize_users(raw_data):
     for user in raw_data:
         normalized_user.append(
             {
-                'id': user.get('id', 'Unknown'),
-                'name': user.get('name', 'Unknown'),
-                'email': user.get('email', 'Unknown'),
-                'city': (user.get('address') or {}).get('city', 'Unknown'),
-                'company': (user.get('company') or {}).get('name', 'Unknown')
+                'id': user.get('id', 'Unknown') or 'Unknown',
+                'name': user.get('name', 'Unknown') or 'Unknown',
+                'email': user.get('email', 'Unknown') or 'Unknown',
+                'city': ((user.get('address') or {}).get('city', 'Unknown')) or 'Unknown',
+                'company': ((user.get('company') or {}).get('name', 'Unknown')) or 'Unknown'
             }
         )
 
@@ -25,15 +25,23 @@ def filter_users(users, search_text=None, city=None): # Parameters: users - norm
 
     filtered_users = []
     if search_text is None and city is None:
-        return users
+        return {
+            "users" : users,
+            "count" : len(users)
+        }
 
     search_text, city = (search_text or '').lower(), (city or '').lower()
 
     for user in users:
-        if search_text in user.get('name').lower() and city in user.get('city').lower():
+        user_name, user_city = user.get('name').lower(), user.get('city').lower()
+        if search_text in user_name and city in user_city:
             filtered_users.append(user)
+    
             
-    return filtered_users
+    return {
+        "users" : filtered_users,
+        "count" : len(filtered_users)
+    }
 
 if __name__ == '__main__':
     pass
