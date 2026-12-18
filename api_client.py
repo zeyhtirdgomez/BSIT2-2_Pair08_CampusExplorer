@@ -2,7 +2,6 @@ import datetime as dt
 import requests
 from requests.exceptions import HTTPError, RequestException
 
-
 def fetch_users():
     ''' 
     - Fetch users from jsonplaceholder.typicode.com/users
@@ -20,40 +19,30 @@ def fetch_users():
         data = response.json()
 
         if not isinstance(data, list):
-            raise TypeError
+            raise TypeError("Expected a list of users from the API.")
         
         return data
     
     except HTTPError as http_error:
-        # Catches HTTP error, prints in console and log in error.txt
-
+        # Catches HTTP error and log in error.txt
         error = create_error_response('HTTP error occured.', http_error)
-        print(f"Error: {error.get('description')}")
+        error_logger(error)
 
-        with open('./output/error.txt', 'a', encoding='utf-8') as file:
-            file.write(f"{error.get('description')} : {error.get('timestamp')} \n")
-
-        return error
+        raise
 
     except RequestException as request_exception:
         # This catches connection failures or errors, prints in console and log in error.txt
         error = create_error_response('Request exception occured.', request_exception)
-        
-        print(f"Error: {error.get("description")}")
-        with open('./output/error.txt', 'a', encoding='utf-8') as file:
-            file.write(f"{error.get('description')} : {error.get('timestamp')} \n")
+        error_logger(error)
        
-        return error
+        raise
 
     except TypeError as type_error:
         # This catches type or object mismatch or when response does not return a list
         error = create_error_response('Type error occured.', type_error)
-        
-        print(f"Error: {error.get("description")}")
-        with open('./output/error.txt', 'a', encoding='utf-8') as file:
-            file.write(f"{error.get('description')} : {error.get('timestamp')} \n")
-       
-        return error   
+        error_logger(error)
+
+        raise   
 
 
 def create_error_response(description, details):
@@ -63,6 +52,12 @@ def create_error_response(description, details):
         "timestamp": timestamp,
         "details": details
     }
+
+
+def error_logger(error):
+    with open('./output/error.txt', 'a', encoding='utf-8') as file:
+        file.write(f"{error.get('description')} : {error.get('timestamp')} \n")
+
 
 if __name__ == "__main__":
     print(fetch_users())
