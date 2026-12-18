@@ -18,7 +18,7 @@ def normalize_users(raw_data):
 
     return normalized_user
 
-def filter_users(users=None, search_text=None, city=None): # Parameters: users - normalized_data; search_text - search filter for name (based on project brief); city - city
+def filter_users(users, search_text=None, city=None): # Parameters: users - normalized_data; search_text - search filter for name (based on project brief); city - city
     '''
     Filter users by name or city
     '''
@@ -27,14 +27,12 @@ def filter_users(users=None, search_text=None, city=None): # Parameters: users -
     if search_text is None and city is None:
         return users
 
-    search_text, city = search_text.lower(), city.lower()
+    search_text, city = (search_text or '').lower(), (city or '').lower()
 
     for user in users:
-        if search_text in user.get('name').lower():
+        if search_text in user.get('name').lower() and city in user.get('city').lower():
             filtered_users.append(user)
-        elif city in user.get('city').lower():
-            filtered_users.append(user)
-
+            
     return filtered_users
 
 if __name__ == '__main__':
