@@ -48,24 +48,26 @@ def main():
                 if tries >= rate_limit:
                     print("Max amount of tries exceeded.")
 
-            choice = input("Want to continue (press q to quit)? ").lower()
-            match choice:
-                case 'q':
-                    break
+            
 
         except FileNotFoundError as e:
-            print(f"File not found: {e.filename}. Please check the file path.")
+            print(f"File not found. Please check the file path.")
         except PermissionError as e:
             print(f"Access denied for '{e.filename}'. Please check file permissions.")
         except HTTPError as e:
             print(f"HTTP error occurred (Status {e.response.status_code}): {e}")
         except RequestException as e:
-            print(f"Network or request error occurred: {e}")
+            print(f"Network or request error occurred. Please check your internet connection and try again.")
         except TypeError as e:
-            print(f"Type error occurred: {e}")
+            print(f"Unexpected data format received. Please try again later.")
         except Exception as e:
-            print(f"An unexpected error occurred: {e}")
+            print(f"Something went wrong. Please try again.")
 
+        choice = input("Want to continue (press q to quit)? ").lower()
+        print()
+        match choice:
+            case 'q':
+                break
 
 if __name__ == "__main__":
     main()
