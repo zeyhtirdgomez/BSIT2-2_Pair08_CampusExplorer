@@ -63,7 +63,7 @@ def main():
         except Exception as e:
             print(f"Something went wrong. Please try again.")
 
-        choice = input("Want to continue (press q to quit)? ").lower()
+        choice = input("Want to continue (press q to quit)? ").lower() # Fix Add Cyrus Jared Mirabel
         print()
         match choice:
             case 'q':
