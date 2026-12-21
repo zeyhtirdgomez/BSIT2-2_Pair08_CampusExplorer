@@ -57,7 +57,7 @@ def main():
         except HTTPError as e:
             print(f"HTTP error occurred (Status {e.response.status_code}): {e}")
         except RequestException as e:
-            print(f"Network or request error occurred. Please check your internet connection and try again.")
+            print(f"Network or request error occurred. Please check your internet connection or connection string and try again.")
         except TypeError as e:
             print(f"Unexpected data format received. Please try again later.")
         except Exception as e:
