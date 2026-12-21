@@ -8,7 +8,7 @@ def save_json(records, path):
     '''
     output_dir = Path(path)
     output_dir.mkdir(parents=True, exist_ok=True)
-    file_path = output_dir/"records.json"
+    file_path = output_dir/"results.json"
 
     records["timestamp"] = str(dt.datetime.now())
 

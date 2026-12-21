@@ -102,7 +102,7 @@ Company: Hoeger LLC
 --------------------------
 Save result [y/n]? y
 Saved successfully.
-File saved at output\records.json
+File saved at output\results.json
 Want to continue (press q to quit)? q
 ```
 
