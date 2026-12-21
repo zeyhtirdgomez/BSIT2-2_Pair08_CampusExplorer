@@ -122,7 +122,7 @@ campus_explorer
 +---evidence
 +---output
 |       error.txt
-|       records.json
+|       results.json
 |
 +---tests
     |   test_api_client.py
