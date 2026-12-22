@@ -1,5 +1,13 @@
 # Campus Explorer: Prog3 Final Project #
 
+## Pair Members
+| Name | Role |
+| :--- | :--- |
+| Cyrus Jared Mirabel | Partner A |
+| Zeyhtird D. Gomez | Partner B |
+
+**Section:** BSIT 2-2 | **Pair No.:** 8
+
 ## Project Description
 Campus Explorer is a simple Python CLI application that retrieves fictional user data from JSONPlaceholder API, search and filter the data based on name and city, and saves a report to a JSON file.
 
@@ -41,8 +49,19 @@ python -m venv .venv
 ```
 
 Activate virtual environment
+Windows (PowerShell):
 ```
-.\.venv\Scripts\activate.ps1
+.\.venv\Scripts\Activate.ps1
+```
+
+Windows (Command Prompt):
+```
+.venv\Scripts\activate.bat
+```
+
+macOS/Linux:
+```
+source .venv/bin/activate
 ```
 
 Install dependencies
@@ -106,8 +125,6 @@ File saved at output\results.json
 Want to continue (press q to quit)? q
 ```
 
-
-
 ### Folder Structure
 ```
 campus_explorer
@@ -132,3 +149,13 @@ campus_explorer
     +---fixtures
            users.json
 ```
+
+## Troubleshooting
+| Problem | What to try |
+| :--- | :--- |
+| `python` is not recognized | On Windows, try `py --version`. If Python is missing, install Python 3.11+ from python.org and reopen the terminal. |
+| `No module named requests` or `pytest` | Activate `.venv`, then run `python -m pip install -r requirements.txt`. Make sure your editor uses the interpreter inside `.venv`. |
+| PowerShell blocks activation | Use Command Prompt with `.venv\Scripts\activate.bat` instead of changing security settings. |
+| "Network or request error occurred" | Check your internet connection and try again. The error is also logged in `output/error.txt`. |
+| "File not found" or "Access denied" when saving | Run `python main.py` from the project folder and make sure `output/` is writable. |
+| `pytest` collects 0 tests | Run `python -m pytest -v` from the project root, where the `tests` folder is. |
