@@ -30,7 +30,7 @@ Campus Explorer is a simple Python CLI application that retrieves fictional user
 
 **Option 2 (Clone Repository):**
 ```
-git clone https://github.com/zeyhtirdgomez/campus_explorer
+git clone https://github.com/zeyhtirdgomez/BSIT2-2_Pair08_CampusExplorer
 cd BSIT2-2_Pair08_CampusExplorer
 ```
 
