@@ -31,7 +31,7 @@ Campus Explorer is a simple Python CLI application that retrieves fictional user
 **Option 2 (Clone Repository):**
 ```
 git clone https://github.com/zeyhtirdgomez/campus_explorer
-cd campus_explorer
+cd BSIT2-2_Pair08_CampusExplorer
 ```
 
 ### 2. Setup the virtual environment
