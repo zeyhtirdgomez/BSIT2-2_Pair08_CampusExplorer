@@ -1,0 +1,10 @@
+Cyrus Jared Mirabel - Partner A 
+
+1. Identify the file/function that receives and parses API JSON.
+main.py → fetch_users() in api_client.py → requests.get(..., timeout=10) → JSONPlaceholder → raise_for_status() → response.json() → checks the result is a list → returns the list to main.py → normalize_users() in services.py
+
+2. Identify the file/function that filters it.
+main.py (name and city input) → filter_users() in services.py → lowercases the inputs → keeps users where the name and city both match (blank matches all) → returns the matching users and count to main.py
+
+3. Identify the file/function that writes output/results.json.
+main.py (user chooses "y") → save_json() in storage.py → Path(path).mkdir(parents=True, exist_ok=True) → adds a timestamp → json.dump(..., indent=2) → output/results.json → reopens with json.load to verify

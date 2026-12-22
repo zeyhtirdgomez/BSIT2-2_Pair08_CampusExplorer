@@ -1,0 +1,17 @@
+Zeyhtird Gomez - Partner B
+
+1. Identify the file/function that receives and parses API JSON.
+First, main.py file imports api_client.py. This file is responsible for retrieving the data from JSONPlaceholder.
+Through the fetch_users() method, we use requests.get(...) from the requests library to retrieve the data.
+With the same library, we use the method .json() to parse the response so that it matches Python syntax and if there are no errors, the parsed data is returned to main.py.
+After that, we use the normalize_users() method from services.py to take only the needed attributes or data.
+
+2. Identify the file/function that filters it.
+main.py calls the filter_users() method from services.py.
+This method was used to filter the data based on the name and city given by the user.
+If there is none, it returns all users and if the user searches for both name and city, the result will only be found if the user matches both queries.
+After that, the data was returned to main.py along with the count.
+
+3. Identify the file/function that writes output/results json.
+main.py calls storage.py which is the file containing the save_json() method which writes the processed data to output/results.json using json.dump(...).
+We use the pathlib library as well and use Path(path).mkdir(parents=True, exist_ok=True) so that missing folders can be added without errors.
